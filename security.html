@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Security Policy — Deep Cascade</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  :root { --ink:#172b4d; --muted:#626f86; --line:#dfe1e6; --link:#0c66e4; }
+  body { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; color: var(--ink);
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  .updated { color: var(--muted); margin: 0 0 28px; }
+  a { color: var(--link); }
+  code { background:#f1f2f4; padding:2px 5px; border-radius:3px; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  ul { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Security Policy</h1>
+<p class="updated">Deep Cascade — Multi-Level Cascading Select · Last updated 29 July 2026</p>
+
+<p>Deep Cascade is built on <strong>Atlassian Forge</strong>, Atlassian's hosted app platform.
+This page describes how the app is built, what it can reach, and how to report a security
+problem.</p>
+
+<h2>Architecture</h2>
+
+<p>The app runs entirely on Atlassian's infrastructure. It has no servers, no database, and no
+hosting of its own.</p>
+
+<ul>
+  <li>Application code runs in Atlassian's Forge runtime</li>
+  <li>All data is stored in Forge storage inside your own Atlassian Cloud instance</li>
+  <li>The app makes <strong>no outbound network calls</strong> to any external service</li>
+  <li>There are no third-party dependencies at runtime, no analytics, and no telemetry</li>
+</ul>
+
+<p>This qualifies the app for Atlassian's <strong>Runs on Atlassian</strong> programme, which
+requires that data neither leaves nor is processed outside Atlassian's infrastructure.</p>
+
+<h2>Permissions</h2>
+
+<table>
+  <tr><th>Scope</th><th>Purpose</th></tr>
+  <tr>
+    <td><code>storage:app</code></td>
+    <td>Store and read the option hierarchies you import</td>
+  </tr>
+  <tr>
+    <td><code>read:jira-work</code></td>
+    <td>List which Deep Cascade fields exist on your site, so each can be given its own
+        hierarchy. Used only to read field definitions — never issue content</td>
+  </tr>
+</table>
+
+<p>The app requests no write access to your issues beyond the value a user selects in the
+field itself, and cannot make anything visible to a user who could not already see it. All
+access is subject to your existing Jira permissions.</p>
+
+<h2>Credentials</h2>
+
+<p>The app never asks for, stores, or transmits passwords, API tokens, Personal Access Tokens,
+or any other shared secret. Authentication is handled entirely by Atlassian.</p>
+
+<h2>Data handling</h2>
+
+<p>The app stores option hierarchies (level names, option labels, parent/child relationships)
+and the path selected on each issue. It does not collect names, email addresses, IP addresses,
+or usage analytics.</p>
+
+<p>Hierarchies can be exported to CSV at any time, and uninstalling the app removes its stored
+data. Full detail is in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Development practices</h2>
+
+<ul>
+  <li>Automated regression tests run against the storage, import, and export logic before every
+      release</li>
+  <li>Dependencies are limited to Atlassian's own Forge packages</li>
+  <li>Releases are deployed through the Forge CLI to Atlassian-managed environments</li>
+</ul>
+
+<h2>Reporting a vulnerability</h2>
+
+<p>If you believe you have found a security issue in Deep Cascade, please report it to
+<a href="mailto:hariharanm.ind@gmail.com">hariharanm.ind@gmail.com</a> with the subject line
+<strong>SECURITY</strong>.</p>
+
+<p>Please include enough detail to reproduce the issue. We will acknowledge your report within
+<strong>one working day</strong> and keep you updated until it is resolved.</p>
+
+<p>Please do not disclose the issue publicly until it has been fixed. We will credit reporters
+who wish to be named.</p>
+
+<p>Issues in the Atlassian Forge platform itself should be reported to Atlassian through their
+<a href="https://www.atlassian.com/trust/security/bug-bounty-program">bug bounty programme</a>.</p>
+
+<h2>Contact</h2>
+
+<p><a href="mailto:hariharanm.ind@gmail.com">hariharanm.ind@gmail.com</a></p>
+
+<footer>
+  <a href="./">Deep Cascade documentation</a> ·
+  <a href="user-guide.html">User guide</a> ·
+  <a href="privacy.html">Privacy policy</a>
+</footer>
+
+</body>
+</html>
