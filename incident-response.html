@@ -85,30 +85,40 @@ CVSS-based scale.</p>
 <table>
   <tr><th>Severity</th><th>Meaning for this app</th><th>Fix deadline</th></tr>
   <tr>
-    <td>Critical</td>
+    <td>Critical<br /><small>CVSS &ge; 9.0</small></td>
     <td>Data exposed across customers, or any user able to read or destroy data belonging to
         another tenant</td>
-    <td>2 weeks</td>
+    <td><strong>10 days</strong></td>
   </tr>
   <tr>
-    <td>High</td>
+    <td>High<br /><small>CVSS &ge; 7.0</small></td>
     <td>A user within one site able to read or change a hierarchy they have no permission to</td>
     <td>4 weeks</td>
   </tr>
   <tr>
-    <td>Medium</td>
+    <td>Medium<br /><small>CVSS &ge; 4.0</small></td>
     <td>Information disclosure of low-sensitivity data, or a fault requiring unusual conditions</td>
-    <td>6 weeks</td>
+    <td>12 weeks</td>
   </tr>
   <tr>
-    <td>Low</td>
+    <td>Low<br /><small>CVSS &lt; 4.0</small></td>
     <td>Minimal impact, or exploitable only by an administrator who already holds the access</td>
-    <td>Next scheduled release</td>
+    <td>25 weeks</td>
   </tr>
 </table>
 
-<p>Deadlines follow Atlassian's security bug fix policy and are measured from the date the issue
-is confirmed, not the date it is reported.</p>
+<p>These are Atlassian's own deadlines for cloud apps under the
+<a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">Security
+Bug Fix Policy</a>, and we treat them as binding. The clock starts when the vulnerability is
+reported or triaged in the Atlassian Marketplace Security (AMS) project, not when we finish
+investigating.</p>
+
+<p>Missing a deadline has consequences we take seriously: a breached Critical due date means
+Atlassian hides the app from the Marketplace on day one. We would rather ship a narrow fix early
+than a complete one late.</p>
+
+<p>We also commit to answering Atlassian within their 90-day communication window on any open
+AMS ticket. Silence is itself an enforcement trigger.</p>
 
 <h3>3. Contain</h3>
 <p>Where a fix cannot be produced immediately and the risk is Critical or High, reduce exposure
