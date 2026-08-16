@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Incident Response Plan — Deep Cascade</title>
+<link rel="stylesheet" href="styles.css" />
+<style>
+  :root { --ink:#172b4d; --muted:#626f86; --line:#dfe1e6; --link:#0c66e4; }
+  body { max-width: 760px; margin: 0 auto; padding: 40px 20px 80px; color: var(--ink);
+         font: 16px/1.65 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  h1 { font-size: 30px; margin: 0 0 4px; }
+  h2 { font-size: 20px; margin: 36px 0 10px; padding-top: 18px; border-top: 1px solid var(--line); }
+  h3 { font-size: 16px; margin: 24px 0 6px; }
+  .updated { color: var(--muted); margin: 0 0 28px; }
+  a { color: var(--link); }
+  code { background:#f1f2f4; padding:2px 5px; border-radius:3px; font-size:14px; }
+  table { border-collapse: collapse; width: 100%; margin: 16px 0; }
+  th, td { text-align: left; padding: 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th { font-size: 14px; text-transform: uppercase; letter-spacing: .03em; color: var(--muted); }
+  ul, ol { padding-left: 22px; }
+  li { margin-bottom: 8px; }
+  footer { margin-top: 48px; padding-top: 18px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Incident Response Plan</h1>
+<p class="updated">Deep Cascade — Multi-Level Cascading Select · Last updated 16 August 2026</p>
+
+<p>This plan describes how a security incident or vulnerability affecting Deep Cascade is
+received, assessed, fixed and communicated. It is written to meet Atlassian's
+<a href="https://developer.atlassian.com/platform/marketplace/app-security-incident-management-guidelines/">app
+security incident management guidelines</a> and
+<a href="https://developer.atlassian.com/platform/marketplace/security-bugfix-policy/">security bug
+fix policy</a>.</p>
+
+<p>Deep Cascade is maintained by a single developer. This plan is deliberately short, because a
+plan that cannot realistically be followed is worse than none. Everything described here is
+something one person can actually do.</p>
+
+<h2>Scope</h2>
+
+<p>Deep Cascade runs entirely on Atlassian Forge. It operates no servers, no database and no
+hosting, and makes no outbound network calls. Customer data is held in Forge storage inside each
+customer's own Atlassian Cloud instance.</p>
+
+<p>An incident affecting the Forge platform itself is Atlassian's to manage, not ours. This plan
+covers defects in the app's own code and configuration — for example a flaw allowing a user to
+see or change data they should not, or a failure that damages a stored hierarchy.</p>
+
+<h2>Roles</h2>
+
+<table>
+  <tr><th>Role</th><th>Held by</th></tr>
+  <tr><td>Security contact — receives reports</td><td>Hariharan M</td></tr>
+  <tr><td>Incident lead — triage, decisions, communication</td><td>Hariharan M</td></tr>
+  <tr><td>Engineering — diagnosis and fix</td><td>Hariharan M</td></tr>
+</table>
+
+<p>All three roles are the same person. If that person is unavailable for more than 24 hours
+during an active incident, customers are informed of the delay rather than left waiting.</p>
+
+<h2>How a report reaches us</h2>
+
+<ul>
+  <li><strong>Email:</strong> <a href="mailto:security@deepcascade.app">security@deepcascade.app</a>
+      — monitored daily</li>
+  <li><strong>Support portal:</strong> the support ticketing link on the Marketplace listing</li>
+  <li><strong>Atlassian:</strong> the Marketplace security team, via the Ecosystem service desk</li>
+  <li><strong>Ourselves:</strong> found during development, testing or dependency scanning</li>
+</ul>
+
+<h2>Response process</h2>
+
+<h3>1. Acknowledge — within one working day</h3>
+<p>Reply to the reporter confirming receipt, and record the report with a timestamp. Ask for
+reproduction steps if they were not supplied. Do not dispute the report before reproducing it.</p>
+
+<h3>2. Assess — within two working days</h3>
+<p>Reproduce the issue on the development site. Establish what data or function is exposed, who
+could exploit it, and whether it requires special access. Assign a severity using Atlassian's
+CVSS-based scale.</p>
+
+<table>
+  <tr><th>Severity</th><th>Meaning for this app</th><th>Fix deadline</th></tr>
+  <tr>
+    <td>Critical</td>
+    <td>Data exposed across customers, or any user able to read or destroy data belonging to
+        another tenant</td>
+    <td>2 weeks</td>
+  </tr>
+  <tr>
+    <td>High</td>
+    <td>A user within one site able to read or change a hierarchy they have no permission to</td>
+    <td>4 weeks</td>
+  </tr>
+  <tr>
+    <td>Medium</td>
+    <td>Information disclosure of low-sensitivity data, or a fault requiring unusual conditions</td>
+    <td>6 weeks</td>
+  </tr>
+  <tr>
+    <td>Low</td>
+    <td>Minimal impact, or exploitable only by an administrator who already holds the access</td>
+    <td>Next scheduled release</td>
+  </tr>
+</table>
+
+<p>Deadlines follow Atlassian's security bug fix policy and are measured from the date the issue
+is confirmed, not the date it is reported.</p>
+
+<h3>3. Contain</h3>
+<p>Where a fix cannot be produced immediately and the risk is Critical or High, reduce exposure
+first — for example by disabling the affected function in a released version. Because the app
+ships through Forge, an update reaches every customer automatically; there is no per-customer
+patching to co-ordinate.</p>
+
+<h3>4. Fix and verify</h3>
+<ul>
+  <li>Write a failing test that reproduces the issue before writing the fix, so the defect cannot
+      silently return</li>
+  <li>Fix, then run the full test suite, the build and the linter</li>
+  <li>Deploy to development, work through the smoke test, then deploy to production</li>
+  <li>Confirm with the reporter that the issue is resolved</li>
+</ul>
+
+<h3>5. Notify</h3>
+
+<p><strong>Atlassian</strong> is notified for any Critical or High severity issue, through the
+Ecosystem service desk, using Atlassian's
+<a href="https://developer.atlassian.com/platform/marketplace/app-vulnerability-notification-template/">vulnerability
+notification template</a>. For a confirmed breach of customer data, Atlassian is notified
+<strong>within 24 hours</strong> of confirmation, using their
+<a href="https://developer.atlassian.com/platform/marketplace/app-security-incident-communication-template/">incident
+communication template</a>.</p>
+
+<p><strong>Affected customers</strong> are notified directly where an incident affected their
+data. The notification states what happened, what data was involved, what has been done, what
+they should do, and who to contact. It is sent even when the finding is embarrassing.</p>
+
+<p><strong>Statutory notification.</strong> Where an incident involves personal data and
+notification to a supervisory authority is required, that is done within the applicable deadline —
+72 hours under GDPR.</p>
+
+<h3>6. Review</h3>
+<p>After resolution, record what happened, why it was possible, how it was found, and what
+changed to prevent recurrence. Where the cause was a missing check rather than a mistake in one
+line, add the check systematically rather than at the site of the bug.</p>
+
+<h2>Testing this plan</h2>
+
+<p>The plan is reviewed and walked through at least once a year, and after any real incident.
+The walkthrough confirms that the security mailbox still delivers, that the Atlassian contact
+route still works, and that the deploy path still functions.</p>
+
+<h2>Reporting a vulnerability to us</h2>
+
+<p>Email <a href="mailto:security@deepcascade.app">security@deepcascade.app</a> with the subject
+line <strong>SECURITY</strong> and enough detail to reproduce the issue.</p>
+
+<p>We will acknowledge within one working day and keep you informed until it is resolved. Please
+do not disclose publicly until a fix is released. Reporters who wish to be named will be
+credited.</p>
+
+<footer>
+  <a href="./">Deep Cascade documentation</a> ·
+  <a href="user-guide.html">User guide</a> ·
+  <a href="privacy.html">Privacy policy</a> ·
+  <a href="security.html">Security policy</a>
+</footer>
+
+</body>
+</html>

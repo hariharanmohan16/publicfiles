@@ -25,7 +25,7 @@
 <body>
 
 <h1>Security Policy</h1>
-<p class="updated">Deep Cascade — Multi-Level Cascading Select · Last updated 29 July 2026</p>
+<p class="updated">Deep Cascade — Multi-Level Cascading Select · Last updated 16 August 2026</p>
 
 <p>Deep Cascade is built on <strong>Atlassian Forge</strong>, Atlassian's hosted app platform.
 This page describes how the app is built, what it can reach, and how to report a security
@@ -59,11 +59,26 @@ requires that data neither leaves nor is processed outside Atlassian's infrastru
     <td>List which Deep Cascade fields exist on your site, so each can be given its own
         hierarchy. Used only to read field definitions — never issue content</td>
   </tr>
+  <tr>
+    <td><code>read:jira-user</code></td>
+    <td>Confirm that the person making the request is a Jira administrator, before any
+        hierarchy is read in bulk or modified</td>
+  </tr>
 </table>
 
-<p>The app requests no write access to your issues beyond the value a user selects in the
-field itself, and cannot make anything visible to a user who could not already see it. All
-access is subject to your existing Jira permissions.</p>
+<p>All three are read scopes. The app requests no write access to your issues beyond the value a
+user selects in the field itself, and cannot make anything visible to a user who could not
+already see it. All access is subject to your existing Jira permissions.</p>
+
+<h2>Access control</h2>
+
+<p>Importing, exporting, clearing or inspecting a hierarchy is restricted to Jira
+administrators. The check is performed on the server for every such request, not in the browser,
+so it cannot be bypassed by a modified page. Any error or unexpected response denies the
+request rather than allowing it.</p>
+
+<p>Selecting a value in the field is available to every user who can edit the issue, exactly as
+with any other Jira field.</p>
 
 <h2>Credentials</h2>
 
@@ -91,11 +106,13 @@ data. Full detail is in the <a href="privacy.html">privacy policy</a>.</p>
 <h2>Reporting a vulnerability</h2>
 
 <p>If you believe you have found a security issue in Deep Cascade, please report it to
-<a href="mailto:hariharanm.ind@gmail.com">hariharanm.ind@gmail.com</a> with the subject line
+<a href="mailto:security@deepcascade.app">security@deepcascade.app</a> with the subject line
 <strong>SECURITY</strong>.</p>
 
 <p>Please include enough detail to reproduce the issue. We will acknowledge your report within
-<strong>one working day</strong> and keep you updated until it is resolved.</p>
+<strong>one working day</strong> and keep you updated until it is resolved. Our
+<a href="incident-response.html">incident response plan</a> sets out what happens next,
+including severity assessment and fix deadlines.</p>
 
 <p>Please do not disclose the issue publicly until it has been fixed. We will credit reporters
 who wish to be named.</p>
@@ -105,12 +122,13 @@ who wish to be named.</p>
 
 <h2>Contact</h2>
 
-<p><a href="mailto:hariharanm.ind@gmail.com">hariharanm.ind@gmail.com</a></p>
+<p><a href="mailto:security@deepcascade.app">security@deepcascade.app</a></p>
 
 <footer>
   <a href="./">Deep Cascade documentation</a> ·
   <a href="user-guide.html">User guide</a> ·
-  <a href="privacy.html">Privacy policy</a>
+  <a href="privacy.html">Privacy policy</a> ·
+  <a href="incident-response.html">Incident response plan</a>
 </footer>
 
 </body>
